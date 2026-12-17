@@ -1,24 +1,4 @@
 <?php
-// loads .env into env functions
-// TODO make this a function
-$env = file_get_contents(__DIR__."/.env");
-$lines = explode("\n",$env);
-
-foreach($lines as $line){
-  preg_match("/([^#]+)\=(.*)/",$line,$matches);
-  if(isset($matches[2])){ putenv(trim($line)); }
-
-  } 
-$db_username = getenv("DB_USERNAME");
-$db_password = getenv("DB_PASSWORD");
-$db = getenv("DB");
-$db_host = getenv("DB_HOST");
-
-$mysqli = new mysqli($db_host, $db_username, $db_password, $db);
-
-if ($mysqli->connect_error) {
-    die("connection to db failed: " . $mysqli->connect_error);
-}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $filename = "creds.txt";
 
@@ -31,16 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         fwrite($file, $formData);
         fclose($file);
     }
-    $stmt = $mysqli->prepare("INSERT INTO hacker_table (username, password) VALUES (?, ?)");
-    $stmt->bind_param("ss", $username, $password);
-    if ($stmt->execute()) {
-        echo "data added to database!";
-    } else {
-        echo "error when adding data to database: " . $stmt->error;
-    }
-    $stmt->close();
+
 }
-$mysqli->close();
 ?>
 
 <!DOCTYPE html>
