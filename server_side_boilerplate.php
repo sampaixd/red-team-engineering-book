@@ -38,7 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         echo "error when adding data to database: " . $stmt->error;
     }
+    $stmt->close();
 }
+$mysqli->close();
 ?>
 
 <!DOCTYPE html>
