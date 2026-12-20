@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 proxy_host = "localhost"
 proxy_port = 8080
-
+# TODO implement TLS support for proxy
 class ProxyHandler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         self.handle_request("GET")

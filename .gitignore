@@ -1,2 +1,5 @@
 creds.txt
 .env
+.venv
+users.txt
+passwords.txt
