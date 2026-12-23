@@ -37,7 +37,7 @@ def get_cert(hostname):          # no indentation
 
     return crt, key
 
-# TODO implement TLS support for proxy
+# TODO implement additional methods for proxy
 class ProxyHandler(http.server.BaseHTTPRequestHandler):
     tunnel = None   # set by do_CONNECT for HTTPS
     def do_GET(self):
