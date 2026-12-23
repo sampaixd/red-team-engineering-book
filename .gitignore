@@ -4,3 +4,8 @@ creds.txt
 users.txt
 passwords.txt
 ransomFiles
+certs
+*.pfx
+*.key
+*.crt
+*.pem
