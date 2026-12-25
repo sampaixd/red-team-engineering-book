@@ -9,3 +9,16 @@ certs
 *.key
 *.crt
 *.pem
+node_modules
+__pycache__
+*accessKeys*.csv
+*credentials*.csv
+.terraform
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+.serverless
